@@ -20,9 +20,9 @@ const SKILLS = [
 ];
 
 const PROOF = [
-  'Direção definida antes de qualquer peça ser desenhada',
-  'Arquivos entregues organizados e prontos para publicar',
-  'Você fala comigo do briefing à entrega, sem intermediário',
+  'Você aprova a direção antes de eu desenhar — nada de surpresa no final',
+  'Arquivos organizados por pasta e formato, prontos para publicar',
+  'Do briefing à entrega você fala comigo, sem intermediário',
 ];
 
 export default function About() {
@@ -52,7 +52,8 @@ export default function About() {
                 Proteção veicular, academia, torcida organizada, loja de camisa,
                 hamburgueria, moda. Gente que vende de verdade e precisa parecer do tamanho
                 que já é. Meu trabalho começa entendendo o que você vende e para quem, e
-                termina com os arquivos organizados na sua mão.
+                termina com os arquivos organizados na sua mão — sabendo aplicar sozinho,
+                sem depender de mim para cada peça nova.
               </p>
 
               <ul className={s.proof}>
@@ -97,16 +98,6 @@ export default function About() {
             <RevealGroup className={s.numberGrid} as="div">
               <RevealItem>
                 <span className={`display ${s.bigNum}`}>
-                  <Counter to={12} />
-                </span>
-                <span className={s.numLabel}>
-                  Projetos
-                  <br />
-                  publicados
-                </span>
-              </RevealItem>
-              <RevealItem>
-                <span className={`display ${s.bigNum}`}>
                   <Counter to={2019} from={1990} />
                 </span>
                 <span className={s.numLabel}>
@@ -116,11 +107,21 @@ export default function About() {
                 </span>
               </RevealItem>
               <RevealItem>
+                <span className={`display ${s.bigNum}`}>
+                  <Counter to={12} />
+                </span>
+                <span className={s.numLabel}>
+                  Casos abertos
+                  <br />
+                  no Behance
+                </span>
+              </RevealItem>
+              <RevealItem>
                 <span className={`display ${s.bigNum}`}>1:1</span>
                 <span className={s.numLabel}>
-                  Do briefing
+                  Você fala comigo,
                   <br />
-                  à entrega
+                  não com equipe
                 </span>
               </RevealItem>
             </RevealGroup>

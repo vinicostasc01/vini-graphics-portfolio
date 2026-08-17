@@ -78,7 +78,7 @@
 .filterOn {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--bg);
 }
 
 .grid {
@@ -597,7 +597,7 @@
 .budgetOpt input:checked + span {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--bg);
 }
 
 .budgetOpt input:focus-visible + span {

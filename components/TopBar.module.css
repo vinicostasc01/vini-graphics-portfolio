@@ -1,26 +1,76 @@
-.bar {
+/* ═══════════════════════════════════════════════════════════
+   TOPBAR — cápsula flutuante
+   A barra não encosta mais no topo: ela flutua, encolhe ao rolar
+   e carrega o indicador que segue a seção ativa.
+   ═══════════════════════════════════════════════════════════ */
+.dock {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
+  padding: 16px var(--gut);
+  /* O dock é só trilho: cliques atravessam para a página. */
+  pointer-events: none;
+  transition: padding 0.5s var(--ease);
+}
+
+.bar {
+  pointer-events: auto;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px var(--gut);
+  gap: 18px;
   max-width: var(--col);
   margin-inline: auto;
-  transition: background 0.45s var(--ease), border-color 0.45s var(--ease);
-  border-bottom: 1px solid transparent;
+  padding: 9px 9px 9px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease), padding 0.5s var(--ease);
+}
+
+/* Brilho de vidro na borda de cima — o que faz a cápsula parecer
+   um objeto e não um retângulo com blur. */
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 55%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
 }
 
 .solid {
-  background: rgba(6, 7, 10, 0.78);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom-color: var(--line);
+  background: rgba(8, 9, 12, 0.72);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-color: var(--line);
+  box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.9);
 }
 
+.solid::before {
+  opacity: 1;
+}
+
+.dock:has(.solid) {
+  padding-top: 10px;
+}
+
+/* ── Marca ── */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -34,16 +84,23 @@
 }
 
 .mark {
-  width: 20px;
+  width: 19px;
   height: auto;
+  transition: transform 0.55s var(--ease);
+}
+
+.brand:hover .mark {
+  transform: translateY(-1px) rotate(-6deg);
 }
 
 .wordmark {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
+/* ── Links + indicador deslizante ── */
 .links {
   display: flex;
   gap: 2px;
@@ -52,49 +109,85 @@
 
 .links a {
   position: relative;
-  padding: 8px 14px;
+  padding: 9px 13px;
+  border-radius: 999px;
   font-size: 13.5px;
   font-weight: 300;
   color: var(--fg-2);
-  transition: color 0.3s ease;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
 }
 
-.links a::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 3px;
-  height: 1px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s var(--ease);
-}
-
-.links a:hover {
+.links a:hover,
+.links a.on {
   color: var(--fg);
 }
 
-.links a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.label {
+  position: relative;
+  z-index: 1;
 }
 
+/* A pílula é um só elemento que viaja entre os links (layoutId) —
+   por isso o movimento é contínuo em vez de piscar de item em item. */
+.spot {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--blue-wash);
+  border: 1px solid var(--blue-line);
+  box-shadow: inset 0 0 18px -8px var(--blue-glow);
+}
+
+/* ── CTA ── */
+/* Especificidade extra de propósito: o .btn global define padding/tamanho e
+   a ordem entre globals.css e o CSS Module não é garantida. */
+.bar .cta {
+  padding: 10px 18px;
+  font-size: 12.5px;
+  flex: none;
+}
+
+.bar .cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Fio de progresso na borda de baixo da cápsula ── */
+.progress {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: -1px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-soft));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.solid .progress {
+  opacity: 1;
+}
+
+/* ── Botão de menu ── */
 .menuBtn {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line-2);
   background: var(--card);
   cursor: pointer;
   place-items: center;
-  transition: border-color 0.35s ease;
+  flex: none;
+  transition: border-color 0.35s ease, background 0.35s ease;
 }
 
 .menuBtn:hover {
   border-color: var(--blue-line);
+  background: var(--blue-wash);
 }
 
 .icon {
@@ -120,20 +213,34 @@
   background: var(--blue-soft);
 }
 
+/* ── Menu mobile ── */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: default;
+}
+
 .sheet {
   position: fixed;
-  top: 74px;
+  top: 78px;
   left: var(--gut);
   right: var(--gut);
   z-index: 99;
   max-width: calc(var(--col) - var(--gut) * 2);
   margin-inline: auto;
-  padding: 10px;
-  border-radius: var(--r);
+  padding: 12px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--line-2);
-  background: rgba(13, 16, 23, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(10, 11, 14, 0.95);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 1);
 }
 
 .sheet a {
@@ -142,22 +249,61 @@
   gap: 14px;
   padding: 15px 14px;
   border-radius: var(--r-sm);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 300;
-  transition: background 0.3s ease;
+  letter-spacing: -0.02em;
+  transition: background 0.3s ease, padding-left 0.3s var(--ease);
 }
 
 .sheet a:hover {
   background: var(--blue-wash);
+  padding-left: 18px;
 }
 
-@media (max-width: 860px) {
-  .links {
+.sheetCta {
+  margin-top: 8px;
+  width: 100%;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* O CTA é um botão, não um item de lista: não desliza no hover. */
+.sheet a.sheetCta:hover {
+  padding-left: 24px;
+  background: var(--blue-deep);
+}
+
+/* Com sete itens + CTA, a fileira só cabe inteira acima de ~1080px.
+   Abaixo disso vai tudo para a folha do menu. */
+@media (max-width: 1080px) {
+  .links,
+  .cta {
     display: none;
   }
 
   .menuBtn {
     display: grid;
     margin-left: auto;
+  }
+
+  .bar {
+    padding-right: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wordmark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .bar,
+  .bar::before,
+  .mark,
+  .brand:hover .mark,
+  .sheet a {
+    transition: none;
   }
 }

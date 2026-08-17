@@ -24,26 +24,26 @@ const SITE = 'https://vini-graphics-portfolio.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: 'Vini Graphics — Vinícius Santos, designer gráfico',
+  title: 'Vini Graphics — Identidade visual para quem já vende',
   description:
-    'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos. Portfólio de Vinícius Santos.',
+    'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos. Designer gráfico desde 2019, atendendo o Brasil todo. Orçamento e prazo no mesmo dia.',
   authors: [{ name: 'Vinícius Santos' }],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
     siteName: 'Vini Graphics',
-    title: 'Vini Graphics — Vinícius Santos, designer gráfico',
+    title: 'Parecer do tamanho que você já é',
     description:
-      'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos.',
+      'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos. Vinícius Santos, designer gráfico.',
     url: SITE,
     images: [{ url: '/vini-cutout.png', alt: 'Vinícius Santos — Vini Graphics' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vini Graphics — Vinícius Santos, designer gráfico',
+    title: 'Parecer do tamanho que você já é',
     description:
-      'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos.',
+      'Logotipo, identidade visual e social media para negócios que já vendem mas ainda parecem pequenos. Vinícius Santos, designer gráfico.',
     images: ['/vini-cutout.png'],
   },
 };

@@ -18,7 +18,7 @@ const BUDGETS = [
 
 export default function Contact() {
   const [note, setNote] = useState(
-    'O formulário abre o WhatsApp com a mensagem já escrita.'
+    'O formulário abre o WhatsApp com a mensagem já escrita. Você revisa antes de enviar.'
   );
   const [noteBlue, setNoteBlue] = useState(false);
 
@@ -62,8 +62,9 @@ export default function Contact() {
           </div>
           <h2 className="t-xl">Me conta do seu negócio</h2>
           <p className="body" style={{ maxWidth: '50ch', marginInline: 'auto' }}>
-            Respondo com o caminho que faz mais sentido e o orçamento — sem enrolação e
-            sem proposta de dez páginas.
+            Respondo no mesmo dia com o caminho que faz mais sentido, o prazo e o
+            orçamento — sem enrolação e sem proposta de dez páginas. Se não for pra mim,
+            eu falo na hora.
           </p>
         </Reveal>
 

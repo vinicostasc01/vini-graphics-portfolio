@@ -103,7 +103,7 @@ a.card:hover .inner {
   background: radial-gradient(
     42% 42% at 50% 50%,
     rgba(255, 255, 255, 0.5),
-    rgba(27, 77, 255, 0.16) 45%,
+    rgba(43, 160, 241, 0.16) 45%,
     transparent 70%
   );
 }

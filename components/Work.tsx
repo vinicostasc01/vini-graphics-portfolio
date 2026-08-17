@@ -52,10 +52,10 @@ export default function Work() {
           <div className="sec-head">
             <span className="mono">Portfólio</span>
           </div>
-          <h2 className="t-xl">Doze projetos publicados</h2>
+          <h2 className="t-xl">Marcas que passaram por aqui</h2>
           <p className="body" style={{ maxWidth: '52ch', marginInline: 'auto' }}>
             Cada capa abre o projeto completo no Behance, com as peças e as aplicações.
-            Nada aqui é mockup de exemplo.
+            Tudo é trabalho de cliente real — nada aqui é mockup de exemplo.
           </p>
         </Reveal>
 

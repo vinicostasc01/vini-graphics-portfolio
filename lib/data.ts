@@ -166,7 +166,7 @@ export const SERVICES = [
   {
     id: '04',
     name: 'Direção de arte',
-    body: 'A camada que mantém tudo coerente: referência, tom e critério antes de qualquer peça ser desenhada.',
+    body: 'A camada que evita retrabalho: referência, tom e critério definidos antes de qualquer peça ser desenhada.',
     items: ['Pesquisa de referência', 'Definição de tom', 'Critérios visuais', 'Acompanhamento'],
   },
 ];
@@ -198,7 +198,7 @@ export const PLANS = [
   {
     tag: 'Essencial',
     name: 'Marca base',
-    body: 'Para sair do improviso e ter uma base visual que aguenta o dia a dia.',
+    body: 'Para quem ainda usa logo feito no improviso. Você sai com uma base visual que aguenta o dia a dia sem precisar refazer daqui a seis meses.',
     items: [
       'Logotipo principal e variações',
       'Paleta de cores e tipografia',
@@ -210,7 +210,7 @@ export const PLANS = [
   {
     tag: 'Mais pedido',
     name: 'Marca completa',
-    body: 'Para quem já vende e precisa que a marca acompanhe o tamanho do negócio.',
+    body: 'Para quem já vende e perde cliente por parecer menor do que é. Marca inteira, aplicada nas peças que você usa de verdade.',
     items: [
       'Identidade visual com direção de arte',
       'Aplicações para redes e apresentações',
@@ -222,7 +222,7 @@ export const PLANS = [
   {
     tag: 'Conteúdo',
     name: 'Presença digital',
-    body: 'Para marcas que já existem e só precisam publicar melhor, com mais frequência.',
+    body: 'Para marcas que já têm identidade e travam na hora de postar. Peças prontas mais templates para você manter o ritmo sozinho.',
     items: [
       'Posts, stories e carrosséis',
       'Templates editáveis por você',
@@ -234,6 +234,10 @@ export const PLANS = [
 ];
 
 export const FAQ = [
+  {
+    q: 'Quanto custa?',
+    a: 'Depende do escopo, e por isso não existe tabela fixa aqui: um logotipo isolado e uma identidade completa com aplicações não são o mesmo trabalho. Você me diz o que precisa e eu volto com valor fechado e prazo — sem cobrar nada pela conversa e sem você ficar preso a nada.',
+  },
   {
     q: 'Preciso chegar com a ideia pronta?',
     a: 'Não. Na maioria das vezes o cliente chega sem saber explicar o que quer, e tudo bem. A primeira etapa existe justamente para transformar "quero algo mais profissional" em uma direção concreta.',
@@ -251,7 +255,11 @@ export const FAQ = [
     a: 'Por isso a direção é aprovada antes do desenho. Quando você já validou referência, tom e caminho visual, a chance de o resultado te surpreender negativamente cai muito. Ajustes dentro da direção aprovada fazem parte do projeto.',
   },
   {
+    q: 'Você atende fora de Sergipe?',
+    a: 'Atendo o Brasil inteiro, tudo remoto. Conversa por WhatsApp ou chamada, aprovações por link e entrega em pasta na nuvem. Nenhum cliente meu precisou estar na mesma cidade para o projeto andar.',
+  },
+  {
     q: 'Como eu começo?',
-    a: 'Me chama no WhatsApp com três coisas: o que você vende, o prazo que tem em mente e onde a marca vai aparecer. Eu volto com o caminho e o orçamento.',
+    a: 'Me chama no WhatsApp com três coisas: o que você vende, o prazo que tem em mente e onde a marca vai aparecer. Eu volto com o caminho e o orçamento no mesmo dia.',
   },
 ];

@@ -19,11 +19,12 @@
   --line: rgba(255, 255, 255, 0.1);
   --line-2: rgba(255, 255, 255, 0.2);
 
-  --blue: #1b4dff;
-  --blue-soft: #6f92ff;
-  --blue-line: rgba(27, 77, 255, 0.55);
-  --blue-wash: rgba(27, 77, 255, 0.1);
-  --blue-glow: rgba(27, 77, 255, 0.35);
+  --blue: #2ba0f1;
+  --blue-deep: #1e90e0; /* hover dos preenchimentos */
+  --blue-soft: #7cc4f6;
+  --blue-line: rgba(43, 160, 241, 0.55);
+  --blue-wash: rgba(43, 160, 241, 0.1);
+  --blue-glow: rgba(43, 160, 241, 0.35);
 
   /* Seção clara: a referência alterna preto e off-white em full-bleed, e
      esse respiro quebra o preto infinito. */
@@ -101,7 +102,7 @@ ol {
 
 ::selection {
   background: var(--blue);
-  color: #fff;
+  color: var(--bg);
 }
 
 :focus-visible {
@@ -267,10 +268,10 @@ h4 {
     box-shadow: 0 0 0 0 var(--blue-glow);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(47, 107, 255, 0);
+    box-shadow: 0 0 0 7px rgba(43, 160, 241, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(47, 107, 255, 0);
+    box-shadow: 0 0 0 0 rgba(43, 160, 241, 0);
   }
 }
 
@@ -305,15 +306,17 @@ h4 {
   transform: translate(3px, -3px);
 }
 
+/* Texto preto, não branco: branco sobre #2ba0f1 dá 2,8:1 e reprova no
+   WCAG AA. Preto sobre o mesmo azul dá 7,4:1. */
 .btn-blue {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--bg);
 }
 
 .btn-blue:hover {
-  background: #1b56ea;
-  border-color: #1b56ea;
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
 }
 
 .btn-ghost:hover {

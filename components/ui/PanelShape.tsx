@@ -37,16 +37,18 @@ const CURVE = {
   c4: [0.217, 1],
 } as const;
 
-export default function PanelShape({
-  id,
-  width: w,
-  height: h,
+/**
+ * Constrói o path do painel. Exportado porque o mesmo desenho serve para duas
+ * coisas: o clipPath que recorta o painel e o traço de luz que corre pela
+ * borda — e os dois precisam bater no pixel, inclusive na curva do entalhe.
+ */
+export function buildPanelPath(
+  w: number,
+  h: number,
   radius = 30,
   notchHalf = 150,
   notchDepth = 62,
-}: Props) {
-  if (w <= 0 || h <= 0) return null;
-
+) {
   const r = Math.min(radius, w / 2, h / 2);
   const nh = Math.min(notchHalf, w / 2 - r - 8);
   const nd = notchDepth;
@@ -57,7 +59,7 @@ export default function PanelShape({
   const x = (f: number) => cx + f * nh;
   const y = (f: number) => b + f * nd;
 
-  const d = [
+  return [
     `M ${r} 0`,
     `H ${w - r}`,
     `A ${r} ${r} 0 0 1 ${w} ${r}`,
@@ -82,6 +84,19 @@ export default function PanelShape({
     `A ${r} ${r} 0 0 1 ${r} 0`,
     'Z',
   ].join(' ');
+}
+
+export default function PanelShape({
+  id,
+  width: w,
+  height: h,
+  radius = 30,
+  notchHalf = 150,
+  notchDepth = 62,
+}: Props) {
+  if (w <= 0 || h <= 0) return null;
+
+  const d = buildPanelPath(w, h, radius, notchHalf, notchDepth);
 
   return (
     <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
@@ -90,6 +105,51 @@ export default function PanelShape({
           <path d={d} />
         </clipPath>
       </defs>
+    </svg>
+  );
+}
+
+/**
+ * Traço de luz correndo pela borda do painel. Um clip-path não aceita stroke,
+ * então a borda precisa ser um path visível por cima — é o que dá a sensação
+ * de superfície iluminada em vez de recorte chapado.
+ */
+export function PanelRim({
+  width: w,
+  height: h,
+  radius = 30,
+  notchHalf = 150,
+  notchDepth = 62,
+  gradientId,
+}: Props & { gradientId: string }) {
+  if (w <= 0 || h <= 0) return null;
+
+  const d = buildPanelPath(w, h, radius, notchHalf, notchDepth);
+
+  return (
+    <svg
+      width={w}
+      height={h}
+      viewBox={`0 0 ${w} ${h}`}
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 8,
+        pointerEvents: 'none',
+        overflow: 'visible',
+      }}
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          {/* A luz vem de cima: a borda superior queima, a inferior apaga. */}
+          <stop offset="0%" stopColor="rgba(255,255,255,0.7)" />
+          <stop offset="18%" stopColor="rgba(124,196,246,0.42)" />
+          <stop offset="55%" stopColor="rgba(43,160,241,0.16)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
+        </linearGradient>
+      </defs>
+      <path d={d} fill="none" stroke={`url(#${gradientId})`} strokeWidth="1.5" />
     </svg>
   );
 }

@@ -16,8 +16,9 @@ export default function Pricing() {
           </div>
           <h2 className="t-xl">Escolha pelo momento da marca</h2>
           <p className="body" style={{ maxWidth: '52ch', marginInline: 'auto' }}>
-            Todo escopo é ajustável. Se não souber por onde começar, me manda uma frase
-            sobre o negócio que eu digo qual faz mais sentido.
+            Sem tabela fixa porque nenhum projeto tem o mesmo escopo — o valor fechado sai
+            na primeira conversa, junto com o prazo. Se não souber qual escolher, me manda
+            uma frase sobre o negócio que eu digo qual faz mais sentido.
           </p>
         </Reveal>
 

@@ -52,7 +52,7 @@ function Traces() {
         <mesh key={i} position={[s.x, s.y, s.z]}>
           <planeGeometry args={[s.len, 0.008]} />
           <meshBasicMaterial
-            color="#1b4dff"
+            color="#2ba0f1"
             transparent
             opacity={s.opacity}
             depthWrite={false}
