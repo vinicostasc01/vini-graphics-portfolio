@@ -9,16 +9,15 @@ import s from './Sections.module.css';
 export default function Pricing() {
   return (
     <section id="planos">
-      <div className="col">
+      <div className="wrap">
         <Reveal className={s.head}>
-          <div className="sec-head">
-            <span className="mono">Planos</span>
-          </div>
-          <h2 className="t-xl">Escolha pelo momento da marca</h2>
-          <p className="body" style={{ maxWidth: '52ch', marginInline: 'auto' }}>
-            Sem tabela fixa porque nenhum projeto tem o mesmo escopo — o valor fechado sai
-            na primeira conversa, junto com o prazo. Se não souber qual escolher, me manda
-            uma frase sobre o negócio que eu digo qual faz mais sentido.
+          <h2 className="h-sec">
+            Escolha pelo <em>momento da marca</em>
+          </h2>
+          <p className={s.intro}>
+            Sem tabela fixa porque nenhum projeto tem o mesmo escopo: o valor fechado sai na
+            primeira conversa, junto com o prazo. Se não souber qual escolher, me manda uma
+            frase sobre o negócio que eu digo qual faz mais sentido.
           </p>
         </Reveal>
 
@@ -26,19 +25,16 @@ export default function Pricing() {
           {PLANS.map((p) => (
             <RevealItem
               key={p.name}
-              className={`card ${s.plan} ${p.featured ? s.planFeat : ''}`}
+              className={`${s.plan} ${p.featured ? s.planFeat : ''}`}
               as="article"
             >
               <span className={s.planTag}>{p.tag}</span>
-              <h3 className="t-md">{p.name}</h3>
-              <p className="body">{p.body}</p>
+              <h3 className={s.planName}>{p.name}</h3>
+              <p className={s.planBody}>{p.body}</p>
 
               <ul className={s.planList}>
                 {p.items.map((item) => (
-                  <li key={item}>
-                    <i aria-hidden="true" />
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
 

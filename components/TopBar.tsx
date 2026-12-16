@@ -12,8 +12,7 @@ import {
 import { wa } from '@/lib/data';
 import styles from './TopBar.module.css';
 
-/* Mesma ordem das seções na página — o indicador de seção ativa só faz
-   sentido se o menu andar junto com a rolagem. */
+/* Mesma ordem das seções: o indicador ativo acompanha a rolagem. */
 const NAV = [
   { href: '#trabalhos', label: 'Trabalhos' },
   { href: '#sobre', label: 'Sobre' },
@@ -30,24 +29,17 @@ export default function TopBar() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [hover, setHover] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
   const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 40,
-    mass: 0.4,
-  });
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
 
-  useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 40));
+  useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 24));
 
-  /* Scrollspy: a seção que estiver ocupando a faixa central da tela manda no
-     indicador. Rootmargin recortando topo e base evita que duas seções
-     disputem o estado enquanto a rolagem passa entre elas. */
+  /* Scrollspy: a seção na faixa central da tela é a ativa. */
   useEffect(() => {
     const sections = NAV.map((n) => document.querySelector(n.href)).filter(
-      (el): el is HTMLElement => el instanceof HTMLElement,
+      (el): el is HTMLElement => el instanceof HTMLElement
     );
     if (!sections.length) return;
 
@@ -58,14 +50,14 @@ export default function TopBar() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(`#${visible.target.id}`);
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] }
     );
 
     sections.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  /* Menu aberto trava a página e responde ao Esc. */
+  /* Menu aberto trava a página e fecha no Esc. */
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -78,15 +70,11 @@ export default function TopBar() {
     };
   }, [open]);
 
-  const spot = hover ?? active;
-
   return (
     <>
-      <div className={styles.dock}>
-        <header className={`${styles.bar} ${solid ? styles.solid : ''}`}>
-          <a href="#top" className={styles.brand} aria-label="Vini Graphics — início">
-            {/* Paths exatas do arquivo oficial dele (public/logo-v.svg), inline
-                para o mark poder herdar a cor no hover. */}
+      <header className={`${styles.bar} ${solid || open ? styles.solid : ''}`}>
+        <div className={`wrap ${styles.inner}`}>
+          <a href="#top" className={styles.brand} aria-label="Vini Graphics, início">
             <svg viewBox="0 0 49 50" className={styles.mark} aria-hidden="true">
               <path
                 fill="currentColor"
@@ -97,56 +85,24 @@ export default function TopBar() {
                 d="M4.6145 27.0228L13.2054 18.5886C13.7259 18.0791 14.0177 17.38 14.0177 16.6527V2.71338C14.0177 1.21514 12.8026 0 11.3043 0H2.71338C1.21514 0 0 1.21514 0 2.71338V25.0846C0 27.4888 2.89631 28.7061 4.61232 27.0206H4.6145V27.0228Z"
               />
             </svg>
-            <span className={styles.wordmark}>Vini Graphics</span>
+            <span>Vini Graphics</span>
           </a>
 
-          <nav
-            className={styles.links}
-            aria-label="Navegação principal"
-            onMouseLeave={() => setHover(null)}
-          >
+          <nav className={styles.links} aria-label="Navegação principal">
             {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                onMouseEnter={() => setHover(n.href)}
-                onFocus={() => setHover(n.href)}
-                onBlur={() => setHover(null)}
                 aria-current={active === n.href ? 'true' : undefined}
                 className={active === n.href ? styles.on : undefined}
               >
-                {spot === n.href && (
-                  <motion.span
-                    layoutId="navSpot"
-                    className={styles.spot}
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 420, damping: 34 }
-                    }
-                  />
-                )}
-                <span className={styles.label}>{n.label}</span>
+                {n.label}
               </a>
             ))}
           </nav>
 
-          <a
-            className={`${styles.cta} btn btn-blue`}
-            href={CTA}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className={`btn btn-blue ${styles.cta}`} href={CTA} target="_blank" rel="noopener noreferrer">
             Vamos conversar
-            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path
-                d="M3 11L11 3M11 3H4.5M11 3v6.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
           </a>
 
           <button
@@ -155,70 +111,53 @@ export default function TopBar() {
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
           >
-            <span className={`${styles.icon} ${open ? styles.iconOpen : ''}`}>
-              <i />
-              <i />
+            <span className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}>
               <i />
               <i />
             </span>
           </button>
+        </div>
 
-          {/* Fio de progresso encostado na borda inferior da cápsula */}
-          <motion.span
-            className={styles.progress}
-            style={{ scaleX: reduced ? 0 : progress }}
-            aria-hidden="true"
-          />
-        </header>
-      </div>
+        <motion.span
+          className={styles.progress}
+          style={{ scaleX: reduced ? 0 : progress }}
+          aria-hidden="true"
+        />
+      </header>
 
       <AnimatePresence>
         {open && (
-          <>
-            <motion.button
-              className={styles.scrim}
-              onClick={() => setOpen(false)}
-              aria-label="Fechar menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-            />
-            <motion.div
-              className={styles.sheet}
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
+          <motion.div
+            className={styles.sheet}
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <nav className="wrap" aria-label="Menu">
               {NAV.map((n, i) => (
                 <motion.a
                   key={n.href}
                   href={n.href}
                   onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={reduced ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 + i * 0.05, duration: 0.5 }}
+                  transition={{ delay: 0.05 + i * 0.04, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
                   {n.label}
                 </motion.a>
               ))}
-
-              <motion.a
-                className={`${styles.sheetCta} btn btn-blue`}
+              <a
+                className={`btn btn-blue ${styles.sheetCta}`}
                 href={CTA}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.06 + NAV.length * 0.05, duration: 0.5 }}
               >
                 Vamos conversar
-              </motion.a>
-            </motion.div>
-          </>
+              </a>
+            </nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

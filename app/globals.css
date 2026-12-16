@@ -501,3 +501,53 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   EDITORIAL — base do redesign
+   Grid largo, tipografia como protagonista, réguas finas no lugar
+   de caixas. O azul continua só como acento.
+   ═══════════════════════════════════════════════════════════ */
+.wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+/* Rótulo pequeno: usado com parcimônia, nunca acima de toda seção. */
+.label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.paper .label {
+  color: var(--paper-fg-3);
+}
+
+/* Título de seção: Archivo levemente expandida, caixa mista, grande. */
+.h-sec {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: clamp(38px, 6.2vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.h-sec em {
+  font-style: normal;
+  color: var(--blue-soft);
+}
+
+.paper .h-sec em {
+  color: #0f7fcc;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}

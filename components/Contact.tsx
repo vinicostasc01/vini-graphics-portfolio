@@ -54,22 +54,36 @@ export default function Contact() {
 
   return (
     <section id="contato">
-      <div className="col">
-        <Reveal className={s.head}>
-          <Selo className={s.seloContato} />
-          <div className="sec-head">
-            <span className="mono">Contato</span>
-          </div>
-          <h2 className="t-xl">Me conta do seu negócio</h2>
-          <p className="body" style={{ maxWidth: '50ch', marginInline: 'auto' }}>
-            Respondo no mesmo dia com o caminho que faz mais sentido, o prazo e o
-            orçamento — sem enrolação e sem proposta de dez páginas. Se não for pra mim,
-            eu falo na hora.
+      <div className={`wrap ${s.contactGrid}`}>
+        <Reveal className={s.contactAside}>
+          <h2 className="h-sec">
+            Me conta do <em>seu negócio</em>
+          </h2>
+          <p className={s.intro}>
+            Respondo no mesmo dia com o caminho que faz mais sentido, o prazo e o orçamento,
+            sem enrolação e sem proposta de dez páginas. Se não for pra mim, eu falo na hora.
           </p>
+
+          <nav className={s.socials} aria-label="Outros canais">
+            <a href={wa('Olá Vini! Vim pelo seu portfólio.')} target="_blank" rel="noopener">
+              WhatsApp <Arrow />
+            </a>
+            <a href={LINKS.behance} target="_blank" rel="noopener">
+              Behance <Arrow />
+            </a>
+            <a href={LINKS.instagram} target="_blank" rel="noopener">
+              Instagram <Arrow />
+            </a>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener">
+              LinkedIn <Arrow />
+            </a>
+          </nav>
+
+          <Selo className={s.seloContato} />
         </Reveal>
 
-        <Reveal>
-          <form className={`card ${s.form}`} onSubmit={onSubmit} noValidate>
+        <Reveal delay={0.1}>
+          <form className={s.form} onSubmit={onSubmit} noValidate>
             <div className={s.formRow}>
               <div className="field">
                 <input type="text" id="nome" name="nome" placeholder=" " autoComplete="name" />
@@ -86,8 +100,8 @@ export default function Contact() {
               <label htmlFor="projeto">Que projeto você precisa?</label>
             </div>
 
-            <div className={s.budget}>
-              <span className="mono">Orçamento previsto</span>
+            <fieldset className={s.budget}>
+              <legend className={s.budgetLabel}>Orçamento previsto</legend>
               <div className={s.budgetOpts}>
                 {BUDGETS.map((b, i) => (
                   <label key={b} className={s.budgetOpt}>
@@ -96,13 +110,11 @@ export default function Contact() {
                   </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
             <div className="field">
               <textarea id="mensagem" name="mensagem" placeholder=" " />
-              <label htmlFor="mensagem">
-                O que você vende, prazo e onde a marca vai aparecer
-              </label>
+              <label htmlFor="mensagem">O que você vende, prazo e onde a marca vai aparecer</label>
             </div>
 
             <div className={s.formFoot}>
@@ -111,26 +123,15 @@ export default function Contact() {
                   Enviar no WhatsApp <Arrow />
                 </button>
               </Magnetic>
-              <p className={s.note} style={{ color: noteBlue ? 'var(--blue-soft)' : undefined }}>
+              <p
+                className={s.note}
+                role="status"
+                style={{ color: noteBlue ? 'var(--blue-soft)' : undefined }}
+              >
                 {note}
               </p>
             </div>
           </form>
-        </Reveal>
-
-        <Reveal className={s.socials}>
-          <a href={wa('Olá Vini! Vim pelo seu portfólio.')} target="_blank" rel="noopener">
-            WhatsApp <Arrow />
-          </a>
-          <a href={LINKS.behance} target="_blank" rel="noopener">
-            Behance <Arrow />
-          </a>
-          <a href={LINKS.instagram} target="_blank" rel="noopener">
-            Instagram <Arrow />
-          </a>
-          <a href={LINKS.linkedin} target="_blank" rel="noopener">
-            LinkedIn <Arrow />
-          </a>
         </Reveal>
       </div>
     </section>

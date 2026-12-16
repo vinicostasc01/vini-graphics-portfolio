@@ -1,8 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
-   HERO — split: texto à esquerda, retrato à direita.
-   A faixa atravessa a hero inteira por baixo, costurando as duas
-   colunas. Sem preenchimento colorido: preto, branco e o azul só
-   como acento pontual, seguindo a regra dos tokens da página.
+   HERO EDITORIAL
+   A headline é o visual. O retrato ancora a coluna direita e o selo
+   costura as duas metades, sobre a borda interna do card.
    ═══════════════════════════════════════════════════════════ */
 .hero {
   position: relative;
@@ -10,185 +9,140 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: clamp(104px, 10vw, 132px) var(--gut) 0;
+  padding-top: clamp(96px, 9vw, 120px);
 }
 
-/* Fonte de luz atrás de tudo, para o preto não ficar chapado.
-   Deslocada para a direita: nasce atrás do retrato, que é o ponto
-   focal, em vez de iluminar o centro morto da composição. */
 .glow {
   position: absolute;
-  left: 62%;
-  top: -14%;
-  width: min(1080px, 92vw);
-  height: min(760px, 84vh);
-  transform: translateX(-50%);
+  right: -10%;
+  top: -20%;
+  width: min(980px, 90vw);
+  height: min(780px, 90vh);
   z-index: 0;
   pointer-events: none;
-  filter: blur(48px);
-  background:
-    radial-gradient(ellipse 52% 58% at 50% 42%, rgba(43, 160, 241, 0.32), transparent 68%),
-    radial-gradient(ellipse 70% 70% at 50% 30%, rgba(124, 196, 246, 0.12), transparent 72%);
-  animation: heroBreathe 9s ease-in-out infinite;
+  filter: blur(60px);
+  background: radial-gradient(ellipse 50% 55% at 55% 45%, rgba(43, 160, 241, 0.28), transparent 70%);
 }
 
-@keyframes heroBreathe {
-  0%,
-  100% {
-    opacity: 0.82;
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.035);
-  }
+/* ── Linha de metadados ── */
+.meta {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--fg-3);
 }
 
+.meta > *:nth-child(2) {
+  justify-self: center;
+}
+
+/* Único ponto de status da página, e ele carrega estado real. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-2);
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: ping 2.4s var(--ease) infinite;
+}
+
+/* ── Grid principal ── */
 .grid {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-size: 76px 76px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(ellipse 66% 60% at 58% 40%, #000, transparent 78%);
-  mask-image: radial-gradient(ellipse 66% 60% at 58% 40%, #000, transparent 78%);
-}
-
-/* ═══ Faixa ═══
-   Onda rasa e longa, não um S dramático: com o layout dividido, uma
-   curva calma acompanha a linha de base da composição em vez de
-   competir com ela. Fica abaixo do texto (z-index 1 contra 3) e por
-   trás do card (z-index 2). */
-.ribbon {
-  position: absolute;
-  left: -8%;
-  top: 56%;
-  width: 116%;
-  height: auto;
-  z-index: 1;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.ribbonBand {
-  fill: none;
-  stroke: var(--fg);
-  stroke-width: 46;
-  stroke-linecap: round;
-}
-
-.ribbonText {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  fill: #000;
-}
-
-/* ═══ Colunas ═══ */
-.inner {
   position: relative;
   z-index: 2;
   flex: 1;
-  width: 100%;
-  max-width: var(--wide);
-  margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding-bottom: clamp(52px, 7vh, 92px);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.46fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 72px);
+  padding-block: clamp(36px, 6vh, 72px);
 }
 
-/* ── Texto ── */
-/* Container query: a headline é dimensionada pela largura da própria
-   coluna, não da viewport. Com o layout dividido, vw não sabe quanto
-   espaço a coluna realmente tem e as linhas quebravam dentro da máscara. */
+/* width:100% é obrigatório: container-type aplica contain:inline-size e,
+   sem largura definida, a coluna resolve para 0 no layout empilhado. */
 .content {
-  position: relative;
-  z-index: 3;
-  max-width: 620px;
+  width: 100%;
+  min-width: 0;
   container-type: inline-size;
 }
 
-.wordmark {
-  height: 28px;
-  width: auto;
-  margin-bottom: 22px;
-  opacity: 0.72;
-}
-
+/* 9cqi: medido para "Design que faz" (a linha mais longa, ~10,8em em
+   Archivo expandida) caber na coluna sem quebrar nem ser cortada. */
 .headline {
-  /* 9cqi: medido para a linha mais longa ("Design que faz") caber na coluna
-     sem quebrar nem ser cortada pela máscara. */
-  font-size: clamp(26px, 9cqi, 58px);
-  line-height: 1.02;
-  margin: 0 0 20px;
+  font-size: clamp(30px, 9cqi, 132px);
+  line-height: 0.92;
+  margin: 0;
 }
 
 .lineMask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.05em;
 }
 
-/* nowrap: cada máscara é exatamente uma linha. Se o texto quebrar dentro
-   dela, a revelação sobe duas linhas de uma vez e a estrutura se perde. */
 .lineMask > span {
   display: block;
   white-space: nowrap;
 }
 
-/* Único ponto de cor da hero. */
-.accent {
+.headline em {
   font-style: normal;
   color: var(--blue-soft);
 }
 
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+  margin-top: clamp(28px, 4.5vh, 56px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
 .sub {
-  max-width: 46ch;
-  margin: 0 0 26px;
-  font-size: clamp(14px, 1.05vw, 16.5px);
-  line-height: 1.7;
+  max-width: 40ch;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
   color: var(--fg-2);
 }
 
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 12px;
 }
 
-.ctaNote {
+.note {
   margin-top: 14px;
-  font-size: clamp(11.5px, 0.9vw, 13px);
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--fg-3);
 }
 
 /* ── Retrato ── */
-/* Alinhado à base e mais alto que a coluna de texto: é essa diferença de
-   altura que abre o corredor por onde a faixa passa — sob o texto e, ao
-   mesmo tempo, através do retrato. */
-.stage {
+.portrait {
   position: relative;
-  z-index: 2;
-  justify-self: end;
-  align-self: end;
   width: 100%;
-  max-width: 440px;
   aspect-ratio: 3 / 4;
-  max-height: min(74svh, 640px);
+  max-height: min(64svh, 640px);
+  justify-self: end;
 }
 
-/* O PNG é um recorte de corpo inteiro (pessoa em x 30,4%–74,7% e
-   y 5,7%–99,9% de 1176x1138). O enquadramento abaixo isola cabeça e
-   tronco em 3:4 sem editar o arquivo. */
+/* Recorte de corpo inteiro (pessoa em x 30,4%–74,7%, y 5,7%–99,9% de
+   1176x1138). Este enquadramento isola cabeça e tronco em 3:4. */
 .card {
   position: absolute;
   inset: 0;
@@ -199,19 +153,15 @@
   background-repeat: no-repeat;
   background-size: 196% auto;
   background-position: 55.2% 5.9%;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
 }
 
-/* Metade para dentro, metade para fora da borda esquerda do card. */
 .seloWrap {
   position: absolute;
   left: 0;
-  bottom: 11%;
+  top: 10%;
   z-index: 3;
-  display: grid;
-  place-items: center;
-  width: var(--selo-size, clamp(88px, 8.5vw, 128px));
-  height: var(--selo-size, clamp(88px, 8.5vw, 128px));
+  width: clamp(88px, 8vw, 124px);
   transform: translateX(-50%);
 }
 
@@ -221,119 +171,67 @@
 }
 
 .selo {
-  width: var(--selo-size, clamp(88px, 8.5vw, 128px));
+  width: 100%;
 }
 
-/* ── Rodapé da hero ── */
-.ticker {
+/* ── Clientes ── lista estática; o único marquee da página é o do rodapé. */
+.clients {
   position: relative;
-  z-index: 3;
-  width: 100%;
-  max-width: var(--wide);
-  margin-inline: auto;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding-block: 18px 22px;
   border-top: 1px solid var(--line);
 }
 
-.client {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-size: clamp(12.5px, 1.05vw, 15px);
-  font-weight: 300;
-  color: var(--fg-3);
-  white-space: nowrap;
-}
-
-.client i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--blue);
-  flex: none;
+.clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 13.5px;
+  color: var(--fg-2);
 }
 
 /* ── Responsivo ── */
-@media (max-width: 980px) {
-  /* Empilhado: texto primeiro, retrato abaixo. A faixa desce junto para
-     continuar cruzando o card em vez de cortar o texto. */
-  .inner {
+@media (max-width: 900px) {
+  .meta {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .meta > *:nth-child(2) {
+    display: none;
+  }
+
+  .grid {
     grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 34px;
-    padding-bottom: clamp(64px, 9vh, 110px);
+    align-items: start;
   }
 
-  .content {
-    max-width: 600px;
+  .lower {
+    grid-template-columns: 1fr;
   }
 
-  .wordmark {
-    margin-inline: auto;
+  .portrait {
+    width: 72%;
+    max-width: 360px;
+    max-height: none;
   }
 
-  .sub {
-    max-width: 52ch;
-    margin-inline: auto;
-  }
-
-  .ctaRow {
-    justify-content: center;
-  }
-
-  .stage {
-    justify-self: center;
-    max-width: 320px;
-    max-height: 42svh;
-  }
-
-  .glow {
-    left: 50%;
-  }
-
-  .ribbon {
-    left: -12%;
-    width: 124%;
-    top: 62%;
-  }
-
-  .ribbonBand {
-    stroke-width: 56;
-  }
-
-  .ribbonText {
-    font-size: 20px;
+  .clients {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
 @media (max-width: 560px) {
-  .headline {
-    font-size: clamp(30px, 8.4vw, 44px);
-  }
-
-  .ctaRow {
-    flex-direction: column;
-    align-items: stretch;
+  .ctaRow > * {
     width: 100%;
   }
 
   .ctaRow a {
-    justify-content: center;
     width: 100%;
-  }
-
-  .stage {
-    max-width: 250px;
-  }
-
-  .ribbonBand {
-    stroke-width: 66;
-  }
-
-  .ribbonText {
-    font-size: 23px;
+    justify-content: center;
   }
 }
