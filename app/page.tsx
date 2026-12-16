@@ -4,6 +4,18 @@ import { SERVICES, PROCESS, PLANS, FAQ, LINKS, PROJECTS, wa } from '@/lib/data';
 import s from '@/components/novo/novo.module.css';
 
 
+const ZYRUX = {
+  site: 'https://zyrux.com.br',
+  cases: [
+    { slug: 'lumi', title: 'Lumi Estética', kind: 'Landing page + carrossel de case', href: 'https://lumi.zyrux.com.br' },
+    { slug: 'rota-segura', title: 'Rota Segura', kind: 'Proteção veicular · landing page', href: 'https://rotasegura.zyrux.com.br' },
+    { slug: 'sol-nascente', title: 'Sol Nascente', kind: 'Energia solar · landing page', href: 'https://solnascente.zyrux.com.br' },
+  ],
+  brand: [
+    { slug: 'bem-vindo', h: 1000, caption: 'Post de apresentação do time', alt: 'Arte “Bem-vindo à Zyrux” com o astronauta da marca e os três fundadores' },
+  ],
+};
+
 const CLIENTS = [
   'Atena Proteção Veicular',
   'Litoral Norte Santos FC',
@@ -141,6 +153,117 @@ export default function Page() {
             </div>
             <div data-reveal>
               <WorkGrid />
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── ZYRUX (painel claro) ───────── */}
+        <section className={s.panel} id="zyrux">
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <div>
+                <p className={s.labelDark} data-reveal>
+                  Zyrux · estúdio
+                </p>
+                <h2 className={`${s.h2} ${s.h2Dark}`} data-reveal data-words>
+                  <Words text="Marca, site e sistema **no mesmo time.**" />
+                </h2>
+              </div>
+              <p className={`${s.headAside} ${s.headAsideDark}`} data-reveal>
+                A Zyrux é o estúdio de estratégia, design e tecnologia que toco com o Júlio e o
+                Genisson. Lá eu cuido de <strong>design e estratégia</strong>: a identidade, o site
+                e o conteúdo abaixo saíram daqui.
+              </p>
+            </div>
+
+            <a
+              className={s.zySite}
+              href={ZYRUX.site}
+              target="_blank"
+              rel="noopener"
+              data-reveal
+            >
+              <span className={s.zyBrowser}>
+                <span className={s.zyDots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={s.zyUrl}>zyrux.com.br</span>
+              </span>
+              <img
+                src="/zyrux/site-1600.webp"
+                srcSet="/zyrux/site-900.webp 900w, /zyrux/site-1600.webp 1600w"
+                sizes="(max-width: 1320px) 94vw, 1280px"
+                width={1600}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                alt="Página inicial do site da Zyrux: “Marca, site e sistema feitos pelo mesmo time.”"
+              />
+              <span className={s.zySiteBar}>
+                <span>
+                  <strong>Site da Zyrux</strong>
+                  <span>Marca, copy, design e publicação</span>
+                </span>
+                <span className={s.zyGo}>
+                  Ver site no ar
+                  <span className={s.orb} aria-hidden="true">
+                    <Arrow />
+                  </span>
+                </span>
+              </span>
+            </a>
+
+            <ul className={s.zyCases}>
+              {ZYRUX.cases.map((c, i) => (
+                <li key={c.slug} data-reveal style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
+                  <a className={s.zyCase} href={c.href} target="_blank" rel="noopener">
+                    <span className={s.zyMedia}>
+                      <img
+                        src={`/zyrux/${c.slug}-640.webp`}
+                        srcSet={`/zyrux/${c.slug}-640.webp 640w, /zyrux/${c.slug}-1200.webp 1200w`}
+                        sizes="(max-width: 760px) 92vw, 410px"
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        alt={`Carrossel de case da Zyrux para ${c.title}`}
+                      />
+                    </span>
+                    <span className={s.zyMeta}>
+                      <span>
+                        <strong>{c.title}</strong>
+                        <span>{c.kind}</span>
+                      </span>
+                      <span className={s.zyArrow} aria-hidden="true">
+                        <Arrow />
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className={s.zyBrand}>
+              <p className={s.labelDark} data-reveal>
+                Identidade e conteúdo da Zyrux
+              </p>
+              {ZYRUX.brand.map((b) => (
+                <figure key={b.slug} className={s.zyStrip} data-reveal>
+                  <img
+                    src={`/zyrux/${b.slug}-1200.webp`}
+                    srcSet={`/zyrux/${b.slug}-1200.webp 1200w, /zyrux/${b.slug}-2400.webp 2400w`}
+                    sizes="(max-width: 1320px) 94vw, 1280px"
+                    width={2400}
+                    height={b.h}
+                    loading="lazy"
+                    decoding="async"
+                    alt={b.alt}
+                  />
+                  <figcaption>{b.caption}</figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>

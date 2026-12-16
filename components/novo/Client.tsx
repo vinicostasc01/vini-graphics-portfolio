@@ -53,6 +53,7 @@ export function Header() {
         </a>
         <nav className={s.nav} aria-label="Seções">
           <a href="#trabalhos">Trabalhos</a>
+          <a href="#zyrux">Zyrux</a>
           <a href="#servicos">Serviços</a>
           <a href="#sobre">Sobre</a>
           <a href="#duvidas">Dúvidas</a>
