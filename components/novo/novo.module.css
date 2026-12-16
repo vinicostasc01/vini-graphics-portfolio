@@ -1715,3 +1715,232 @@
     border-radius: 10px;
   }
 }
+
+/* ═══════════════ INTERAÇÃO (components/novo/Motion.tsx) ═══════════════ */
+
+/* Barra de leitura no topo. */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Header some ao descer e volta ao subir; seção atual marcada. */
+.headerInner {
+  transition: transform 0.6s var(--ease);
+}
+.header[data-hide='true'] .headerInner {
+  transform: translateY(-140%);
+}
+.nav a {
+  position: relative;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 0.4s var(--ease);
+}
+.nav a[data-active] {
+  color: var(--fg);
+}
+.nav a[data-active]::after {
+  transform: scale(1);
+}
+
+/* Ímã: o movimento usa a propriedade translate, que soma ao transform. */
+.page [data-magnetic] {
+  transition:
+    translate 0.5s var(--ease),
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    background 0.4s;
+}
+
+/* Rótulo do botão rola para cima no hover. */
+.btnLabel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.btnLabel > span {
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.btnLabel > span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.btn:hover .btnLabel > span {
+  transform: translateY(-100%);
+}
+
+/* Inclinação 3D com brilho onde o cursor está. */
+.page [data-tilt] {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.page [data-tilt][data-in],
+.page [data-tilt]:not([data-reveal]) {
+  transition:
+    opacity 0.9s var(--ease),
+    filter 0.9s var(--ease),
+    transform 0.45s var(--ease);
+}
+.page [data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.page [data-tilt][data-tilting='true']::after {
+  opacity: 1;
+}
+
+/* Holofote que segue o cursor (hero, CTA final, rodapé). */
+.hero::after,
+.finalInner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    500px circle at var(--lx, -999px) var(--ly, -999px),
+    rgba(255, 255, 255, 0.07),
+    transparent 65%
+  );
+}
+.finalInner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Serviços: a linha inteira acende no hover. */
+.service::before {
+  content: '';
+  position: absolute;
+  inset: 0 -24px;
+  z-index: -1;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  transform: scaleY(0.6);
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+.service:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.services {
+  position: relative;
+  z-index: 0;
+}
+.serviceId {
+  transition:
+    color 0.4s,
+    transform 0.6s var(--ease);
+}
+.service:hover .serviceId {
+  color: var(--fg);
+  transform: translateX(8px);
+}
+.service:hover .serviceName {
+  transform: translateX(12px);
+}
+
+/* Processo: o nó cresce no hover. */
+.process li:hover .node {
+  transform: scale(1.6);
+  transition: transform 0.4s var(--ease);
+}
+
+/* Formatos: aceleram o brilho do cartão. */
+.plan {
+  overflow: hidden;
+}
+
+/* Painéis claros crescem ao entrar. */
+.page [data-grow] {
+  will-change: scale;
+}
+
+/* Dúvidas: a resposta abre com altura animada onde o navegador permite. */
+.faqList {
+  interpolate-size: allow-keywords;
+}
+.faqItem::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.5s var(--ease),
+    content-visibility 0.5s allow-discrete;
+}
+.faqItem[open]::details-content {
+  height: auto;
+}
+
+/* Rodapé: logo gigante acende sob o cursor. */
+.footerGiantWrap {
+  position: relative;
+  margin: clamp(48px, 7vw, 96px) 0 32px;
+}
+.footerGiantWrap .footerGiant {
+  margin: 0;
+}
+.footerGiantLit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--lx, -999px) var(--ly, -999px),
+    #000,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    260px circle at var(--lx, -999px) var(--ly, -999px),
+    #000,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page [data-tilt],
+  .page [data-magnetic] {
+    transform: none !important;
+    translate: none !important;
+  }
+  .progress,
+  .footerGiantLit {
+    display: none;
+  }
+}

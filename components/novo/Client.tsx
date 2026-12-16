@@ -63,6 +63,7 @@ export function Header() {
           href={wa('Olá Vini! Vim pelo site e quero conversar sobre a minha marca.')}
           target="_blank"
           rel="noopener"
+          data-magnetic="0.2"
         >
           Vamos conversar
         </a>
@@ -100,7 +101,7 @@ export function WorkGrid() {
         {list.map((p, i) => (
           <li key={p.slug} className={s.workItem} style={{ ['--i' as string]: i % 3 }}>
             <a href={p.href} target="_blank" rel="noopener" className={s.workCard}>
-              <span className={s.workMedia}>
+              <span className={s.workMedia} data-tilt="6">
                 <img
                   src={p.image}
                   srcSet={`${p.image} 404w, ${p.imageLarge} 808w`}
@@ -195,7 +196,7 @@ export function HeroVisual() {
           <span>Designer gráfico desde 2019</span>
         </span>
       </div>
-      <a className={s.heroBadge} href="#trabalhos">
+      <a className={s.heroBadge} href="#trabalhos" data-magnetic="0.3">
         <strong>{PROJECTS.length}</strong>
         <span>casos no Behance</span>
         <Arrow />

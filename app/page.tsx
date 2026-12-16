@@ -1,4 +1,5 @@
 import Preloader from '@/components/novo/Preloader';
+import Motion from '@/components/novo/Motion';
 import { Header, RevealObserver, WorkGrid, HeroVisual, Arrow } from '@/components/novo/Client';
 import { SERVICES, PROCESS, PLANS, FAQ, LINKS, PROJECTS, wa } from '@/lib/data';
 import s from '@/components/novo/novo.module.css';
@@ -40,9 +41,12 @@ function Cta({
     <a
       className={`${s.btn} ${s[`btn_${variant}`]}`}
       href={href}
+      data-magnetic="0.22"
       {...(external ? { target: '_blank', rel: 'noopener' } : {})}
     >
-      <span>{children}</span>
+      <span className={s.btnLabel}>
+        <span data-text={typeof children === 'string' ? children : undefined}>{children}</span>
+      </span>
       <span className={s.orb} aria-hidden="true">
         <Arrow />
       </span>
@@ -80,12 +84,13 @@ export default function Page() {
   return (
     <div className={s.page} id="topo">
       <RevealObserver />
+      <Motion />
       <Preloader />
       <Header />
 
       <main>
         {/* ───────── HERO ───────── */}
-        <section className={s.hero} id="inicio">
+        <section className={s.hero} id="inicio" data-lantern>
           <div className={`${s.wrap} ${s.heroInner}`}>
             <div className={s.heroMeta} data-reveal>
               <span>Vinícius Santos — designer gráfico</span>
@@ -158,7 +163,7 @@ export default function Page() {
         </section>
 
         {/* ───────── ZYRUX (painel claro) ───────── */}
-        <section className={s.panel} id="zyrux">
+        <section className={s.panel} id="zyrux" data-grow>
           <div className={s.wrap}>
             <div className={s.head}>
               <div>
@@ -182,6 +187,8 @@ export default function Page() {
               target="_blank"
               rel="noopener"
               data-reveal
+              data-tilt="2"
+             
             >
               <span className={s.zyBrowser}>
                 <span className={s.zyDots} aria-hidden="true">
@@ -219,7 +226,7 @@ export default function Page() {
               {ZYRUX.cases.map((c, i) => (
                 <li key={c.slug} data-reveal style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
                   <a className={s.zyCase} href={c.href} target="_blank" rel="noopener">
-                    <span className={s.zyMedia}>
+                    <span className={s.zyMedia} data-tilt="6">
                       <img
                         src={`/zyrux/${c.slug}-640.webp`}
                         srcSet={`/zyrux/${c.slug}-640.webp 640w, /zyrux/${c.slug}-1200.webp 1200w`}
@@ -302,9 +309,9 @@ export default function Page() {
         </section>
 
         {/* ───────── SOBRE (painel claro) ───────── */}
-        <section className={s.panel} id="sobre">
+        <section className={s.panel} id="sobre" data-grow>
           <div className={`${s.wrap} ${s.about}`}>
-            <figure className={s.signCard} data-reveal>
+            <figure className={s.signCard} data-reveal data-tilt="7">
               <img
                 src="/assinatura-recorte.svg"
                 alt="Assinatura de Vinícius Santos"
@@ -337,11 +344,11 @@ export default function Page() {
               <dl className={s.numbers} data-reveal>
                 <div>
                   <dt>Trabalhando com marca desde</dt>
-                  <dd>2019</dd>
+                  <dd data-count="2019" data-from="2000">2019</dd>
                 </div>
                 <div>
                   <dt>Casos abertos no Behance</dt>
-                  <dd>{PROJECTS.length}</dd>
+                  <dd data-count={PROJECTS.length}>{PROJECTS.length}</dd>
                 </div>
                 <div>
                   <dt>Você fala comigo, não com equipe</dt>
@@ -406,6 +413,7 @@ export default function Page() {
                   key={p.name}
                   className={`${s.plan} ${p.featured ? s.planFeatured : ''}`}
                   data-reveal
+                  data-tilt="3"
                 >
                   <span className={s.planTag}>{p.tag}</span>
                   <h3>{p.name}</h3>
@@ -443,6 +451,7 @@ export default function Page() {
                 target="_blank"
                 rel="noopener"
                 data-reveal
+                data-magnetic="0.08"
               >
                 <span className={s.helpDot} aria-hidden="true" />
                 <span>
@@ -470,8 +479,8 @@ export default function Page() {
         <section className={s.final}>
           <div className={s.wrap}>
             <div className={s.finalFrame} data-reveal>
-              <div className={s.finalInner}>
-                <img src="/assinatura-recorte.svg" alt="" aria-hidden="true" className={s.finalSign} />
+              <div className={s.finalInner} data-lantern>
+                <img src="/assinatura-recorte.svg" alt="" aria-hidden="true" className={s.finalSign} data-speed="0.12" />
                 <h2 className={s.finalTitle}>
                   Sua marca, do <strong>tamanho que ela já é.</strong>
                 </h2>
@@ -502,7 +511,10 @@ export default function Page() {
               </a>
             </nav>
           </div>
-          <img src="/logo-wordmark.svg" alt="" aria-hidden="true" className={s.footerGiant} />
+          <div className={s.footerGiantWrap} data-lantern data-speed="-0.08">
+            <img src="/logo-wordmark.svg" alt="" aria-hidden="true" className={s.footerGiant} />
+            <img src="/logo-wordmark.svg" alt="" aria-hidden="true" className={s.footerGiantLit} />
+          </div>
           <div className={s.footerBottom}>
             <span>
               © {new Date().getFullYear()} Vini Graphics. <strong>Todos os direitos reservados.</strong>
