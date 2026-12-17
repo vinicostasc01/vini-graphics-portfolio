@@ -54,6 +54,7 @@ export function Header() {
         <nav className={s.nav} aria-label="Seções">
           <a href="#trabalhos">Trabalhos</a>
           <a href="#zyrux">Zyrux</a>
+          <a href="#videos">Vídeos</a>
           <a href="#servicos">Serviços</a>
           <a href="#sobre">Sobre</a>
           <a href="#duvidas">Dúvidas</a>
@@ -202,5 +203,92 @@ export function HeroVisual() {
         <Arrow />
       </a>
     </div>
+  );
+}
+
+export type Reel = {
+  code: string;
+  title: string;
+  who: string;
+  date: string;
+  views: string;
+  /** Selo opcional, por exemplo uma parceria. */
+  tag?: string;
+};
+
+/**
+ * Reels incorporados do Instagram. O iframe só carrega quando o card chega
+ * perto da tela; até lá aparece uma capa tipográfica. O cabeçalho do embed
+ * (54px) e o rodapé ficam fora do recorte 4:5, então sobra só o vídeo.
+ */
+export function ReelGrid({ reels }: { reels: Reel[] }) {
+  return (
+    <ul className={s.reels}>
+      {reels.map((r, i) => (
+        <ReelCard key={r.code} reel={r} index={i} />
+      ))}
+    </ul>
+  );
+}
+
+function ReelCard({ reel, index }: { reel: Reel; index: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const url = `https://www.instagram.com/reel/${reel.code}/`;
+  return (
+    <li className={s.reel} data-reveal style={{ ['--d' as string]: `${(index % 3) * 0.07}s` }}>
+      <div ref={box} className={s.reelMedia} data-ready={ready}>
+        <div className={s.reelCover} aria-hidden="true">
+          <span className={s.reelIndex}>{String(index + 1).padStart(2, '0')}</span>
+          <span className={s.reelCoverTitle}>{reel.title}</span>
+          <span className={s.reelPlay}>
+            <svg viewBox="0 0 16 16" width="14" height="14">
+              <path d="M5 3.5v9l7.5-4.5z" fill="currentColor" />
+            </svg>
+          </span>
+        </div>
+        {load && (
+          <iframe
+            src={`${url}embed/`}
+            title={`Reel da X5 Med: ${reel.title}`}
+            loading="lazy"
+            allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+            allowFullScreen
+            onLoad={() => setReady(true)}
+          />
+        )}
+      </div>
+      <div className={s.reelMeta}>
+        <span className={s.reelPills}>
+          <span className={s.reelViews}>{reel.views} visualizações</span>
+          {reel.tag && <span className={s.reelTag}>{reel.tag}</span>}
+        </span>
+        <strong>{reel.title}</strong>
+        <span>
+          {reel.who} · {reel.date}
+        </span>
+        <a href={url} target="_blank" rel="noopener" className={s.reelLink}>
+          Ver no Instagram <Arrow />
+        </a>
+      </div>
+    </li>
   );
 }

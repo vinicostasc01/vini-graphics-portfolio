@@ -1,9 +1,30 @@
 import Preloader from '@/components/novo/Preloader';
 import Motion from '@/components/novo/Motion';
-import { Header, RevealObserver, WorkGrid, HeroVisual, Arrow } from '@/components/novo/Client';
+import {
+  Header,
+  RevealObserver,
+  WorkGrid,
+  HeroVisual,
+  Arrow,
+  ReelGrid,
+  type Reel,
+} from '@/components/novo/Client';
 import { SERVICES, PROCESS, PLANS, FAQ, LINKS, PROJECTS, wa } from '@/lib/data';
 import s from '@/components/novo/novo.module.css';
 
+
+/** Reels editados para a X5 Med: os 6 escolhidos entre os de maior alcance entre 16/out e 16/dez de 2026
+ *  (visualizações lidas no perfil @x5med em 16/12/2026). */
+const REELS: Reel[] = [
+  { code: 'De9-9pMuCIw', title: 'Faturar não é prosperar', who: 'Dr. Fábio Rodrigues', date: '26 out', views: '85,7 mil' },
+  { code: 'Derh8fSID4-', title: 'A resposta para qualquer problema da clínica', who: 'Dr. Fábio Rodrigues', date: '19 out', views: '19,1 mil' },
+  { code: 'DfF0PMMuAsl', title: 'Emprego com CNPJ', who: 'Patrício Darvisson', date: '29 out', views: '6,8 mil' },
+  { code: 'DfIEc5HODtl', title: 'Crescer é cuidar menos?', who: 'Dra. Patrícia Santiago', date: '30 out', views: '3,2 mil' },
+  { code: 'DgPaklwu3ff', title: 'É hoje: começa a Imersão EscalaMed', who: 'Imersão EscalaMed', date: '27 nov', views: '1,9 mil' },
+  { code: 'DgbANeTOta0', title: 'Obrigado: três dias em Alphaville', who: 'Retrospectiva EscalaMed', date: '1 dez', views: '1,2 mil' },
+  // Collab X5 Med × Terapêutica Estéreis (@terapeutica.estereis), motion sobre vídeo.
+  { code: 'DfAArQAo2gV', title: 'Mais pacientes ou vender melhor?', who: 'X5 Med × Terapêutica Estéreis', date: '27 out', views: '1,1 mil', tag: 'Parceria · motion + vídeo' },
+];
 
 const ZYRUX = {
   site: 'https://zyrux.com.br',
@@ -272,6 +293,29 @@ export default function Page() {
                 </figure>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ───────── EDIÇÃO DE VÍDEO ───────── */}
+        <section className={s.section} id="videos">
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <div>
+                <p className={s.label} data-reveal>
+                  Edição de vídeo · X5 Med
+                </p>
+                <h2 className={s.h2} data-reveal data-words>
+                  <Words text="Corte, ritmo e legenda que **seguram o feed.**" />
+                </h2>
+              </div>
+              <p className={s.headAside} data-reveal>
+                Reels que edito para a X5 Med, educação empresarial para médicos: os 6 de maior
+                alcance dos últimos dois meses,{' '}
+                <strong>quase 118 mil visualizações somadas</strong>, e o motion com vídeo feito em
+                parceria com a Terapêutica Estéreis.
+              </p>
+            </div>
+            <ReelGrid reels={REELS} />
           </div>
         </section>
 
