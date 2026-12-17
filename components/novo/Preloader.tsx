@@ -182,7 +182,6 @@ type Phase = 'wait' | 'write' | 'holdSig' | 'morph' | 'holdLogo' | 'exit' | 'gon
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
   const [state, setState] = useState<'run' | 'exit' | 'gone'>('run');
 
   useEffect(() => {
@@ -225,8 +224,6 @@ export default function Preloader() {
 
     let phase: Phase = short ? 'holdLogo' : 'wait';
     let phaseStart = performance.now();
-    const t0 = phaseStart;
-    const total = short ? 500 : FULL.wait + FULL.write + FULL.holdSig + FULL.morph + FULL.holdLogo;
     let raf = 0;
     let exitTimer = 0;
 
@@ -342,7 +339,6 @@ export default function Preloader() {
     const startExit = () => {
       if (phase === 'exit' || phase === 'gone') return;
       phase = 'exit';
-      if (counter.current) counter.current.textContent = '100';
       setState('exit');
       // As entradas da página começam junto com a cortina subindo.
       finishPreloader();
@@ -362,11 +358,6 @@ export default function Preloader() {
       const el = now - phaseStart;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-
-      if (counter.current) {
-        const pct = Math.min(99, Math.floor(((now - t0) / total) * 100));
-        counter.current.textContent = String(pct).padStart(2, '0');
-      }
 
       if (phase === 'wait') {
         if (el > FULL.wait) go('write', now);
@@ -446,10 +437,6 @@ export default function Preloader() {
   return (
     <div ref={root} className={s.preloader} data-state={state} aria-hidden="true">
       <canvas ref={canvasRef} className={s.preloaderCanvas} />
-      <span className={s.preloaderName}>Vini Graphics</span>
-      <span className={s.preloaderCount}>
-        <span ref={counter}>00</span>
-      </span>
     </div>
   );
 }

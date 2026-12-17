@@ -141,35 +141,6 @@
   transform: translateY(-14vh) scale(0.9);
   opacity: 0;
 }
-.preloaderName,
-.preloaderCount {
-  position: absolute;
-  bottom: clamp(20px, 3.2vw, 40px);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--fg-3);
-  animation: cornerIn 0.9s var(--ease) both 0.15s;
-}
-.preloaderName {
-  left: clamp(20px, 3.2vw, 40px);
-}
-.preloaderCount {
-  right: clamp(20px, 3.2vw, 40px);
-  font-variant-numeric: tabular-nums;
-  color: var(--fg);
-}
-.preloaderCount::after {
-  content: '%';
-  color: var(--fg-3);
-  margin-left: 2px;
-}
-@keyframes cornerIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 @keyframes pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45);
@@ -945,16 +916,53 @@
   outline: 1px solid var(--dark-line);
   outline-offset: 10px;
 }
-.signCardImg {
+/* Assinatura escrita à caneta (SignatureDraw). Sem JS ou com movimento
+   reduzido ela já aparece inteira. */
+.signDraw {
+  display: block;
   width: 100%;
   height: auto;
   margin: auto 0;
-  filter: invert(1);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+  overflow: visible;
 }
-.signCard[data-in] .signCardImg {
-  clip-path: inset(0 0 0 0);
+.signDraw path {
+  fill: var(--dark);
+}
+.signDraw line {
+  stroke: #fff;
+  stroke-linecap: round;
+  fill: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .signDraw line {
+    opacity: 0;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+  .signCard[data-in] .signDraw line {
+    animation: signPen var(--t) linear var(--d) forwards;
+  }
+  .signDraw .signDrawFull {
+    opacity: 0;
+  }
+  .signCard[data-in] .signDraw .signDrawFull {
+    animation: signDone 0.5s ease var(--done) forwards;
+  }
+}
+@keyframes signPen {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes signDone {
+  to {
+    opacity: 1;
+  }
 }
 .signCard figcaption {
   display: flex;

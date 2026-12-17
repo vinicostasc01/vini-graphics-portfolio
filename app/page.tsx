@@ -1,5 +1,6 @@
 import Preloader from '@/components/novo/Preloader';
 import Motion from '@/components/novo/Motion';
+import SignatureDraw from '@/components/novo/SignatureDraw';
 import {
   Header,
   RevealObserver,
@@ -356,11 +357,7 @@ export default function Page() {
         <section className={s.panel} id="sobre" data-grow>
           <div className={`${s.wrap} ${s.about}`}>
             <figure className={s.signCard} data-reveal data-tilt="7">
-              <img
-                src="/assinatura-recorte.svg"
-                alt="Assinatura de Vinícius Santos"
-                className={s.signCardImg}
-              />
+              <SignatureDraw label="Assinatura de Vinícius Santos" />
               <figcaption>
                 <strong>Vinícius Santos</strong>
                 <span>Designer gráfico · Sergipe, atendendo o Brasil inteiro</span>
